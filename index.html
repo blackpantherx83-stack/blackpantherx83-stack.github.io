@@ -365,6 +365,25 @@
   footer a{color:var(--mint); text-decoration:none}
   footer a:hover{text-decoration:underline}
   .foot-small{font-size:13.5px; margin-top:22px; border-top:1px solid var(--void-line); padding-top:20px; display:flex; gap:10px 30px; flex-wrap:wrap}
+
+  /* Narrow-screen overflow guard (Dec 13, 2026) */
+  html,body{overflow-x:clip}
+  img,svg{max-width:100%}
+  .hero-grid>*,.new-grid>*,.demo-grid>*,.stats-in>*,.buyer-grid>*,
+  .mandates>*,.layer>*,.ledger-row>*,.house-grid>*,.wait-grid>*{min-width:0}
+  .feed li{min-width:0}
+  .feed .dom{min-width:0; flex:1 1 auto}
+  .new-item h3,.new-item p,.demo-point b,.demo-point span,
+  .stat .lbl,.hero .lede,.watch-row b{overflow-wrap:anywhere}
+  .hero-promises span{min-width:0}
+  .hero-promises .lucide{flex:none}
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .stat{padding:24px 16px 28px}
+    .demo-panel{padding:18px}
+    .new-item{padding:20px}
+    .watch-card{left:6px; width:min(320px,92%)}
+  }
 </style>
 </head>
 <body>
@@ -788,7 +807,12 @@
     fetch("https://countapi.mileshilliard.com/api/v1/hit/voidscry-site-views")
       .then(function(r){ return r.json(); })
       .then(function(d){ if(d && typeof d.value === "number"){ show(d.value); } })
-      .catch(function(){});
+      .catch(function(){
+        fetch("https://countapi.mileshilliard.com/api/v1/get/voidscry-site-views")
+          .then(function(r){ return r.json(); })
+          .then(function(d){ if(d && typeof d.value === "number"){ show(d.value); } })
+          .catch(function(){});
+      });
   } catch(e){}
 })();
 </script>
